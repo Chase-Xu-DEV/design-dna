@@ -1,0 +1,50 @@
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path')
+const {build,render}=require('../skills/design-dna/scripts/build.cjs')
+const {analyze,validate}=require('../skills/design-dna/assets/engine.js')
+const base=require('../example.json')
+const root=path.join(__dirname,'../examples/dental')
+const answers=(d,fn)=>d.questions.map((q,i)=>({id:q.id,value:fn(q,i),note:''}))
+for(const size of [20,40,60]){
+ const d=build({...base,size},__dirname,'visible')
+ assert.equal(d.id,build({...base,size},__dirname,'organizer').id)
+ assert.equal(d.questions.length,size)
+ const html=render(d)
+ assert(!html.includes('/*APP*/'))
+ assert(!html.includes('<script src='))
+ const counts=['rate','pair','final'].map(k=>d.questions.filter(q=>q.kind===k).length)
+ assert.deepEqual(counts,[.6*size,.3*size,.1*size])
+ for(const q of d.questions.filter(q=>q.kind==='pair')){
+  const [a,b]=q.items
+  assert.deepEqual(a.topic,b.topic)
+  assert.equal(a.index,b.index)
+  assert.deepEqual(Object.keys(a.tags).filter(k=>a.tags[k]!==b.tags[k]),[q.axis])
+ }
+ const all=answers(d,q=>q.kind==='final'?1:3)
+ const flat=analyze(d,all,'en')
+ assert(flat.rows.every(r=>r.level===0))
+ assert.equal(analyze(d,answers(d,()=>null),'zh').valid,0)
+ assert.throws(()=>validate(d,all.slice(1)))
+ assert.throws(()=>validate(d,answers(d,()=>6)))
+ const matched=answers(d,q=>q.kind==='rate'?(q.items[0].tags.tone==='light'?5:1):q.kind==='pair'&&q.axis==='tone'?(q.items[0].tags.tone==='light'?5:1):null)
+ const result=analyze(d,matched,'zh')
+ assert(result.rows.find(r=>r.label==='浅底').level>=2)
+ assert.match(result.skill,/^---\nname: studio-eight-design-dna\n/)
+ if(size===40){
+  const p=d.questions.findIndex(q=>q.axis==='tone')
+  matched[p].value=6-matched[p].value
+  assert.equal(analyze(d,matched,'en').rows.find(r=>r.label==='Light background').level,-1)
+ }
+}
+assert.throws(()=>build({...base,demo:false},__dirname))
+assert.throws(()=>build({...base,slug:'bad--slug'},__dirname))
+const fixture={scene:'deck',origin:'real',company:'Fixture',title:'Metadata test',file:'sheet.png',page:1,url:'https://example.org/test',rights:'Synthetic fixture only',tags:{tone:'light'}}
+const custom=build({...base,cases:[fixture]},root)
+assert.equal(custom.real,1)
+assert.equal(Object.keys(custom.media).length,1)
+assert.throws(()=>build({...base,cases:[fixture,fixture]},root))
+assert.throws(()=>build({...base,cases:[{...fixture,rights:''}]},root))
+const dental=build(require('../examples/dental/brief.json'),root)
+assert.equal(dental.questions.length,40)
+assert.equal(dental.references.length,4)
+assert.equal(dental.real,0)
+console.log('PASS · question counts, controls, imports, profiles, conflicts, sources and demos')

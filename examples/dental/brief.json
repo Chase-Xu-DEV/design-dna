@@ -1,0 +1,75 @@
+{
+  "company": "Aster Dental",
+  "brand": "Aster Dental",
+  "industry": "Dental materials · 口腔材料",
+  "slug": "aster-dental",
+  "size": 40,
+  "demo": true,
+  "report": "visible",
+  "sheet": "sheet.png",
+  "scenes": [
+    "deck",
+    "product",
+    "poster",
+    "social",
+    "web",
+    "print",
+    "mail",
+    "booth",
+    "pack"
+  ],
+  "topics": [
+    [
+      "Ceramic|studies",
+      "A closer look at light and shade.",
+      "MATERIALS"
+    ],
+    [
+      "Everyday|smiles",
+      "Meet the people behind each smile.",
+      "PORTRAITS"
+    ],
+    [
+      "Inside|Aster",
+      "A tour of our research campus.",
+      "OPEN HOUSE"
+    ],
+    [
+      "Precisely|formed",
+      "Explore our implant collection.",
+      "IMPLANTS"
+    ],
+    [
+      "By hand",
+      "An evening at the dental lab.",
+      "WORKSHOP"
+    ],
+    [
+      "Layers|of light",
+      "Explore shade and texture in ceramics.",
+      "COLOR SERIES"
+    ]
+  ],
+  "references": [
+    {
+      "company": "Straumann Group",
+      "title": "2025 Half-Year Results",
+      "url": "https://www.straumann.com/dam/data/media-release/de/2025/c0d9d1fc-48c3-42d0-8040-65ad78df1f2d/20250813_Straumann%2BGroup_Presentation_compressed.pdf"
+    },
+    {
+      "company": "Ivoclar",
+      "title": "IPS e.max Ceram",
+      "url": "https://www.ivoclar.com/medias/BRO-emax-Ceram-2024-EN.pdf?context=bWFzdGVyfGNlbHVtLWNvbm5lY3QyLWFzc2V0c3wyMDg2MjQyfGFwcGxpY2F0aW9uL3BkZnxhRFl4TDJobFl5OHhNakl5TVRRd01qY3hNREEwTmk5Q1VrOWZaVzFoZUNCRFpYSmhiVjh5TURJMFgwVk9MbkJrWmd8YTIzYWJhNzZhZTMwNDlhZjYxMGNlNWUwZTVjNTE0MGI0NDVjZTg3YTMyYTlmNzQwMGY3YjU3ZmNkYzkyOTcyOQ"
+    },
+    {
+      "company": "GC",
+      "title": "Composite Portfolio Guide",
+      "url": "https://www.gc.dental/sea/sites/sea.gc.dental/files/products/downloads/gaenialuniversalinjectable/brochure/GC%20SEA%20Composite%20Portfolio%20Guide.pdf"
+    },
+    {
+      "company": "Apple",
+      "title": "Environmental Progress Report 2025",
+      "url": "https://www.apple.com/us-es/environment/pdf/Apple_Environmental_Progress_Report_2025.pdf"
+    }
+  ]
+}

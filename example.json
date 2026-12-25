@@ -1,0 +1,20 @@
+{
+  "company": "Studio Eight",
+  "industry": "Design",
+  "slug": "studio-eight",
+  "size": 40,
+  "report": "visible",
+  "demo": true,
+  "scenes": [
+    "deck",
+    "product",
+    "poster",
+    "social",
+    "web",
+    "print",
+    "mail",
+    "booth",
+    "pack"
+  ],
+  "lang": "zh"
+}

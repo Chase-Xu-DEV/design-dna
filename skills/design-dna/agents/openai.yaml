@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design DNA"
+  short_description: "Build visual surveys and turn ratings into design skills"
+  default_prompt: "Use $design-dna to ask which brand, website and formats to use before building an offline design survey."
